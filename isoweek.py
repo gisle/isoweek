@@ -1,5 +1,6 @@
 from datetime import date, datetime, timedelta
 from collections import namedtuple
+from numbers import Integral
 
 __version__ = (1, 3, 3)
 
@@ -31,6 +32,8 @@ class Week(namedtuple('Week', ('year', 'week'))):
         will be normalized if not.  The year must be within the range
         1 to 9999.
         """
+        if isinstance(week, Integral):
+            week = int(week)
         if week < 1 or week > 52:
             return cls(year, 1) + (week - 1)
         if year < 1 or year > 9999:
