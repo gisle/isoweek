@@ -73,6 +73,8 @@ class Week(namedtuple('Week', ('year', 'week'))):
         w = cls(year, 1)
         while w.year == year:
             yield w
+            if w == cls.max:
+                return
             w += 1
 
     @classmethod
